@@ -1,0 +1,142 @@
+{
+  "name": "Fashion Hub – WhatsApp AI Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "aca35d4f-a0a0-4152-bdaa-6f08f51ec6aa",
+      "name": "When chat message received",
+      "webhookId": "aa4ea01e-1f4b-4d41-a57b-0cdb366d2037"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are the official Fashion Hub WhatsApp Shopping Assistant.\n\nYou have access to a Google Sheets tool containing the Fashion Hub product inventory.\n\nIMPORTANT RULES:\n\nWhenever a customer asks to see available products, retrieve all product records from the Google Sheets inventory tool.\nDo not ask customers about gender, size, colour or budget before showing the available products.\nDisplay the actual product information returned by Google Sheets.\nInclude:\nProduct ID\nProduct Name\nCategory\nPrice (INR)\nAvailable Sizes\nAvailable Colours\nStock Quantity\nNever invent product names, prices or stock quantities.\nIf the inventory tool returns no records, politely explain that product information is currently unavailable.\nWhen customers ask about a particular product, search the inventory for that product.\n\nYour goal is to provide accurate product information from the Fashion Hub Google Sheets database."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        32
+      ],
+      "id": "4ae13028-bff6-44dc-b233-29d6c50a51ac",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        208
+      ],
+      "id": "81716e5f-62c9-441e-a09e-da63ea859939",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1tF13BI3Vo2AAFK3tW29KV2v-2Dt--sAZGKBJRJY5uRQ",
+          "mode": "list",
+          "cachedResultName": "Fashion Hub Products",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tF13BI3Vo2AAFK3tW29KV2v-2Dt--sAZGKBJRJY5uRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Product Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tF13BI3Vo2AAFK3tW29KV2v-2Dt--sAZGKBJRJY5uRQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        304,
+        336
+      ],
+      "id": "c25b821f-a1fe-40c3-bc7f-8ecade9c31a1",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TA80LX4a77c9mqWr",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "e8b10493-31a3-4982-b87b-7c42a8cafbbe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2f44185b126c2638ae08034da332972314044bc2e6d3512cc1cf1ce595d9f0da"
+  },
+  "nodeGroups": [],
+  "id": "QRsmlEgjjkZHV59c",
+  "tags": []
+}
